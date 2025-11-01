@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUSH PUPPY</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f1a;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: linear-gradient(135deg, #00111f, #000);
+      position: relative;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #00d4ff;
+      text-shadow: 0 0 5px #00d4ff;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px #00d4ff;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-top: 10px;
+      animation: fadeIn 2s ease;
+    }
+
+    nav {
+      background: #111;
+      text-align: center;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #00d4ff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: #00d4ff;
+    }
+
+    #about p, #freefire p {
+      max-width: 650px;
+      margin: auto;
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    #freefire {
+      background: url('https://staticg.sportskeeda.com/editor/2023/04/7dd8b-16808666337689-1920.jpg') center/cover no-repeat;
+      color: #fff;
+      position: relative;
+    }
+
+    #freefire::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+    }
+
+    #freefire > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    #freefire h2 {
+      text-shadow: 0 0 15px #ffbf00;
+    }
+
+    #freefire p {
+      background: rgba(0,0,0,0.5);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    #stats {
+      background: #111;
+      padding: 60px 20px;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .stat-card {
+      background: #1a1a2e;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 0 10px #00d4ff33;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #00d4ff66;
+    }
+
+    .stat-card h3 {
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      color: #ccc;
+      font-size: 1.1rem;
+      margin: 5px 0;
+    }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    #gallery img {
+      width: 100%;
+      border-radius: 15px;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    #gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00d4ff55;
+    }
+
+    #contact-info {
+      margin-bottom: 25px;
+      color: #aaa;
+      font-size: 1.1rem;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #00d4ff;
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #00a0cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      background: #111;
+      margin-top: 50px;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.2rem; }
+      nav a { display: inline-block; margin: 8px; }
+      #gallery { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🐾 HP</div>
+    <h1>HUSH PUPPY</h1>
+    <p>Welcome to my world 🌍</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#freefire">Free Fire</a>
+    <a href="#stats">Stats</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm <strong>HUSH PUPPY</strong> — a visionary who blends creativity and ambition.  
+       I believe in style, innovation, and self-expression.  
+       This website is my digital home where I share ideas, moments, and vibes that define who I am.</p>
+  </section>
+
+  <section id="freefire">
+    <h2>Free Fire</h2>
+    <p>I’m not just creative — I’m also a gamer 🔥  
+       Free Fire is one of my favorite games, where I channel focus, teamwork, and skill.  
+       I’m proud to be part of the <strong>Grandmaster All Stars</strong> in both Solo and Squad ranks 💪🏆  
+       Competing with the best motivates me to keep improving and dominate the battlefield every season 🎯</p>
+  </section>
+
+  <section id="stats">
+    <h2>Free Fire Stats</h2>
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>In-Game Name</h3>
+        <p>HUSH•PUPPY</p>
+      </div>
+      <div class="stat-card">
+        <h3>Level</h3>
+        <p>75</p>
+      </div>
+      <div class="stat-card">
+        <h3>Rank</h3>
+        <p>Grandmaster All Stars 🌟 (Solo & Squad)</p>
+      </div>
+      <div class="stat-card">
+        <h3>Guild</h3>
+        <p>Alpha Squad 🏆</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gallery</h2>
+    <div id="gallery">
+      <img src="https://source.unsplash.com/random/800x600?gaming" alt="Gallery 1">
+      <img src="https://source.unsplash.com/random/800x600?style" alt="Gallery 2">
+      <img src="https://source.unsplash.com/random/800x600?luxury" alt="Gallery 3">
+      <img src="https://source.unsplash.com/random/800x600?fire" alt="Gallery 4">
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div id="contact-info">
+      📞 <strong>Phone:</strong> <a href="tel:08168307027" style="color:#00d4ff; text-decoration:none;">08168307027</a>
+    </div>
+    <form onsubmit="alert('Message Sent!'); return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    Powered by ChatGPT
+  </footer>
+</body>
+</html>
